@@ -127,13 +127,11 @@ function drawPoem(elapsed,t){
   if(item.text){
    let offset=0;
    for(let i=0;i<item.i;i++)offset+=poem[i].length;
-   // Add elapsed typing duration and pause for all previous lines.
    let elapsedBefore=0;
-for(let i=0;i<item.i;i++)elapsedBefore+=poem[i].length*charMs*(slow.has(i)?1.65:1)+pauseMs;
+   for(let i=0;i<item.i;i++)elapsedBefore+=poem[i].length*charMs*(slow.has(i)?1.65:1)+pauseMs;
    const local=Math.max(0,elapsed-elapsedBefore);
    const count=Math.floor(local/(charMs*(slow.has(item.i)?1.65:1)));
    let visible=item.text.slice(0,Math.max(0,Math.min(item.text.length,count-(item.start||0))));
-   // Wrapped segments are revealed in order.
    const segments=wrap(poem[item.i],maxWidth,font);
    let before=0;for(const seg of segments){if(seg===item.text)break;before+=seg.length;}
    visible=item.text.slice(0,Math.max(0,Math.min(item.text.length,count-before)));
