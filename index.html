@@ -77,7 +77,7 @@ const poem=[
 "Будь собой - настоящей, любимой,",
 "А я буду счастлив быть рядом с тобой."
 ];
-const introMs=3800,charMs=80,pauseMs=600,slow=new Set([14,15,16,17]);
+const introMs=3800,charMs=80,pauseMs=600,slow=new Set([]);
 let w=0,h=0,dpr=1,start=performance.now(),last=0,stars=[],hearts=[];
 function resize(){
  dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;
@@ -129,7 +129,7 @@ function drawPoem(elapsed,t){
    for(let i=0;i<item.i;i++)offset+=poem[i].length;
    // Add elapsed typing duration and pause for all previous lines.
    let elapsedBefore=0;
-   for(let i=0;i<item.i;i++)elapsedBefore+=poem[i].length*charMs*(slow.has(i)?1.65:1)+(poem[i] ? pauseMs : 0);
+for(let i=0;i<item.i;i++)elapsedBefore+=poem[i].length*charMs*(slow.has(i)?1.65:1)+pauseMs;
    const local=Math.max(0,elapsed-elapsedBefore);
    const count=Math.floor(local/(charMs*(slow.has(item.i)?1.65:1)));
    let visible=item.text.slice(0,Math.max(0,Math.min(item.text.length,count-(item.start||0))));
